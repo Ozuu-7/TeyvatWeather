@@ -1,6 +1,6 @@
 # TEYVAT ALMANAC
 
-A real-time weather observatory that turns your actual local sky into a living **Teyvat** element, nation, and shader-driven scene — styled as **"The Traveler's Field Almanac"** (warm dotted archival paper, obsidian night observatory instruments, concentric astrolabe dials, original cross-hatched engravings, and a custom Three.js GLSL sky window).
+A real-time weather observatory that turns your actual local sky into a living **Teyvat** element, nation, and shader-driven scene — styled as **"The Traveler's Field Almanac"**.
 
 ---
 
