@@ -7,6 +7,39 @@ export const FourPointStar: React.FC<{ size?: number }> = ({ size = 18 }) => (
   </svg>
 );
 
+/** Ornate Genshin-inspired Primogem & Celestia Astrolabe brand emblem */
+export const TeyvatEmblem: React.FC<{ size?: number }> = ({ size = 32 }) => (
+  <svg width={size} height={size} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+    {/* Outer Astrolabe Medallion Ring */}
+    <circle cx="32" cy="32" r="29" stroke="var(--accent-secondary)" strokeWidth="1.8" />
+    <circle cx="32" cy="32" r="23.5" stroke="currentColor" strokeOpacity="0.4" strokeWidth="1.1" strokeDasharray="3 2.6" />
+    {/* Diagonal celestial compass rays */}
+    <path
+      d="M17 17L47 47M47 17L17 47"
+      stroke="var(--accent-secondary)"
+      strokeOpacity="0.7"
+      strokeWidth="1.25"
+      strokeLinecap="round"
+    />
+    {/* Golden 4-point Celestia outer star */}
+    <path
+      d="M32 4C34.4 20.4 43.6 29.6 60 32C43.6 34.4 34.4 43.6 32 60C29.6 43.6 20.4 34.4 4 32C20.4 29.6 29.6 20.4 32 4Z"
+      fill="var(--accent-secondary)"
+      fillOpacity="0.24"
+      stroke="var(--accent-secondary)"
+      strokeWidth="1.6"
+    />
+    {/* Faceted Primogem elemental crystal */}
+    <path
+      d="M32 11.5C34 23.5 40.5 30 52.5 32C40.5 34 34 40.5 32 52.5C30 40.5 23.5 34 11.5 32C23.5 30 30 23.5 32 11.5Z"
+      fill="currentColor"
+    />
+    {/* Inner diamond facet & core */}
+    <polygon points="32,22.5 41.5,32 32,41.5 22.5,32" fill="var(--paper-raised)" fillOpacity="0.82" />
+    <polygon points="32,26.8 37.2,32 32,37.2 26.8,32" fill="var(--accent-secondary)" />
+  </svg>
+);
+
 export const ArrowNE: React.FC<{ size?: number }> = ({ size = 13 }) => (
   <svg width={size} height={size} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" aria-hidden="true">
     <path d="M4.5 11.5L11.5 4.5M5.5 4.5H11.5V10.5" strokeLinecap="square" />

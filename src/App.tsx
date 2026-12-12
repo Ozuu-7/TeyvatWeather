@@ -4,7 +4,7 @@ import { useAlmanacStore } from './modules/almanac/state/useAlmanacStore';
 import { AlmanacView } from './modules/almanac/views/AlmanacView';
 import { CreditsView } from './modules/almanac/views/CreditsView';
 import { CitySearchModal } from './modules/almanac/components/CitySearchModal';
-import { FourPointStar } from './shared/components/AlmanacArt';
+import { TeyvatEmblem } from './shared/components/AlmanacArt';
 
 export const App: React.FC = () => {
   const {
@@ -72,7 +72,7 @@ export const App: React.FC = () => {
         <div className="almanac-topbar__inner">
           <button type="button" className="brand-mark" onClick={() => setRoute('almanac')}>
             <span className="brand-mark__star">
-              <FourPointStar size={20} />
+              <TeyvatEmblem size={32} />
             </span>
             <span>
               <span className="brand-mark__title">Teyvat Almanac</span>
