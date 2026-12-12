@@ -6,9 +6,9 @@
 - **Open-Meteo** (https://open-meteo.com/) — Free non-commercial Weather Forecast API and Geocoding API, licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**, aggregating national meteorological services including NOAA, DWD, ECMWF, and Météo-France.
 - **Safety Disclaimer**: Weather readings and elemental interpretations shown here are for creative exploration only and are **not** official forecasts or emergency safety alerts.
 
-## Game Intellectual Property
-- **HoYoverse / COGNOSPHERE PTE. LTD.** — *Genshin Impact*, Teyvat, the Seven Elements, nation names, characters, and canonical lore are trademarks and copyrights of HoYoverse.
-- The weather-to-element scoring rules are an original fan interpretation and not official lore. No ripped game art is used; all landmark engravings, astrolabe dials, stamps, and shaders are 100% original creations.
+## Game Intellectual Property & Landscape Artwork
+- **HoYoverse / COGNOSPHERE PTE. LTD.** — *Genshin Impact*, Teyvat, the Seven Elements, nation names, characters, canonical lore, and official regional concept art / viewpoints are trademarks and copyrights of HoYoverse.
+- Official nation landscape images are referenced externally from the **Genshin Impact Wiki (Fandom)** for non-commercial fan showcase purposes and properly attributed to HoYoverse. The weather-to-element scoring rules are an original fan interpretation and not official lore.
 
 ## Typography (SIL Open Font License)
 - **Syne** (Bonjour Monde) — Wide architectural display headings

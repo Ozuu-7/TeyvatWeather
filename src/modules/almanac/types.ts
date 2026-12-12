@@ -122,5 +122,8 @@ export interface ElementMeta {
   almanacMarginNote: string;
   sourceLabel: string;
   sourceUrl: string;
+  sceneImageUrl: string;
+  sceneLandmark: string;
+  sceneCredit: string;
   sliceSceneReady: boolean;
 }

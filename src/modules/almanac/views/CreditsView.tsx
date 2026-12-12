@@ -40,7 +40,7 @@ export const CreditsView: React.FC = () => (
           <em>Genshin Impact</em>, Teyvat, the Seven Elements, nation names, characters, and canonical lore are trademarks and copyrights of <strong>HoYoverse / COGNOSPHERE PTE. LTD.</strong>
         </p>
         <p className="cell-caption">
-          The meteorological Weather-to-Teyvat scoring rules in <code>MAPPING.md</code> are an original fan interpretation and not official lore. No ripped game art is used.
+          Official nation concept art and regional vista images © HoYoverse, referenced via Genshin Impact Wiki for non-commercial fan showcase. The meteorological Weather-to-Teyvat scoring rules in <code>MAPPING.md</code> are an original fan interpretation and not official lore.
         </p>
       </div>
     </section>

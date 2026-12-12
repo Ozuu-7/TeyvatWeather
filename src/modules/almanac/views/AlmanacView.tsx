@@ -7,7 +7,6 @@ import {
   ArrowNE,
   AstroDial,
   ElementGlyph,
-  FontaineEngravedPlate,
   FourPointStar,
   OrbitalReticleOverlay,
 } from '@/shared/components/AlmanacArt';
@@ -220,6 +219,22 @@ export const AlmanacView: React.FC = () => {
           onMouseLeave={() => setPointer({ x: 0, y: 0 })}
         >
           <div className="sky-stage">
+            {/* Layer 1: High-Resolution Official Nation Vista with Real Solar Color Grading & Parallax */}
+            <div className="sky-stage__photo-wrap" aria-hidden="true">
+              <img
+                key={elemMeta.id}
+                src={elemMeta.sceneImageUrl}
+                alt=""
+                referrerPolicy="no-referrer"
+                className={`sky-stage__photo sky-stage__photo--${effectiveTimePhase}`}
+                style={{
+                  transform: `translate3d(${(pointer.x * -10).toFixed(1)}px, ${(pointer.y * -6).toFixed(1)}px, 0) scale(1.06)`,
+                }}
+              />
+              <div className={`sky-stage__grade sky-stage__grade--${effectiveTimePhase}`} />
+            </div>
+
+            {/* Layer 2: Transparent Three.js GLSL Live Weather Overlay (Rain, Snow, Mist, Moon, Elemental Motes) */}
             <SkyWindowCanvas
               element={activeElement}
               solarElevation={effectiveSolarElev}
@@ -234,11 +249,7 @@ export const AlmanacView: React.FC = () => {
               pointerY={pointer.y}
             />
 
-            <FontaineEngravedPlate
-              pointerX={pointer.x}
-              isNight={effectiveTimePhase === 'night'}
-            />
-
+            {/* Layer 3: Subtle Orbital Drafting Reticle */}
             <OrbitalReticleOverlay lat={location.latitude} lon={location.longitude} />
 
             {/* Accessible screen-reader plain-language sky description */}
@@ -267,12 +278,12 @@ export const AlmanacView: React.FC = () => {
                 <span className="sky-lens__label">
                   {reading?.reaction
                     ? `ELEMENTAL REACTION · ${reading.reaction.pair.join(' + ').toUpperCase()}`
-                    : `OBSERVATORY HORIZON · ${elemMeta.nation.toUpperCase()}`}
+                    : `${elemMeta.name.toUpperCase()} · ${elemMeta.nation.toUpperCase()}`}
                 </span>
                 <span className="sky-lens__value">
                   {reading?.reaction
                     ? `${reading.reaction.name} — ${reading.reaction.weatherReason}`
-                    : 'Court of Fontaine · Palais Mermonia & Reflecting Basin'}
+                    : elemMeta.sceneLandmark}
                 </span>
               </div>
 
