@@ -24,8 +24,6 @@ body {
   font-family: var(--font-editorial);
   line-height: 1.55;
   overflow-x: hidden;
-  transition: background-color var(--dur-slow) var(--ease-editorial),
-    color var(--dur-slow) var(--ease-editorial);
 }
 
 /* Subtle paper fibre + atmospheric elemental blooms behind the entire sheet */
@@ -106,6 +104,7 @@ input {
   background: none;
   border: none;
   padding: 0;
+  color: var(--ink);
   cursor: pointer;
   text-align: left;
 }
@@ -159,8 +158,6 @@ input {
   padding: 0.42rem 0.82rem;
   border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-instrument),
-    color var(--dur-fast) var(--ease-instrument);
 }
 
 .pill-nav__btn:hover {
@@ -196,8 +193,7 @@ input {
   cursor: pointer;
   box-shadow: 2px 2px 0 var(--rule-strong);
   transition: transform var(--dur-fast) var(--ease-instrument),
-    box-shadow var(--dur-fast) var(--ease-instrument),
-    background-color var(--dur-fast) var(--ease-instrument);
+    box-shadow var(--dur-fast) var(--ease-instrument);
 }
 
 .tactile-btn:hover {
@@ -371,6 +367,7 @@ input {
 
 .masthead-element {
   margin: 0;
+  color: var(--ink);
   font-family: var(--font-display);
   font-weight: 800;
   font-size: clamp(2.15rem, 5.2vw, 4.35rem);
@@ -402,6 +399,7 @@ input {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.05rem;
+  color: var(--ink);
   margin: 0;
 }
 
@@ -438,15 +436,15 @@ input {
 }
 
 .sky-stage__photo--day {
-  filter: brightness(0.95) contrast(1.04) saturate(1.04);
+  filter: brightness(1.0) contrast(1.04) saturate(1.06);
 }
 
 .sky-stage__photo--twilight {
-  filter: brightness(0.78) contrast(1.08) saturate(1.14) sepia(0.24) hue-rotate(-10deg);
+  filter: brightness(0.88) contrast(1.07) saturate(1.16) sepia(0.18) hue-rotate(-8deg);
 }
 
 .sky-stage__photo--night {
-  filter: brightness(0.46) contrast(1.16) saturate(0.84) hue-rotate(8deg);
+  filter: brightness(0.76) contrast(1.1) saturate(0.92) hue-rotate(6deg);
 }
 
 .sky-stage__grade {
@@ -460,27 +458,27 @@ input {
 .sky-stage__grade--day {
   background: linear-gradient(
     180deg,
-    rgba(13, 24, 34, 0.22) 0%,
-    rgba(13, 24, 34, 0.04) 45%,
-    rgba(13, 20, 26, 0.44) 100%
+    rgba(13, 24, 34, 0.16) 0%,
+    rgba(13, 24, 34, 0.0) 45%,
+    rgba(13, 20, 26, 0.38) 100%
   );
 }
 
 .sky-stage__grade--twilight {
   background: linear-gradient(
     180deg,
-    rgba(24, 20, 38, 0.34) 0%,
-    rgba(196, 108, 56, 0.22) 52%,
-    rgba(16, 14, 20, 0.62) 100%
+    rgba(24, 20, 38, 0.24) 0%,
+    rgba(196, 108, 56, 0.16) 52%,
+    rgba(16, 14, 20, 0.5) 100%
   );
 }
 
 .sky-stage__grade--night {
   background: linear-gradient(
     180deg,
-    rgba(6, 12, 22, 0.56) 0%,
-    rgba(12, 24, 38, 0.24) 48%,
-    rgba(7, 11, 16, 0.72) 100%
+    rgba(8, 16, 28, 0.34) 0%,
+    rgba(12, 24, 40, 0.08) 48%,
+    rgba(7, 11, 18, 0.52) 100%
   );
 }
 
@@ -582,6 +580,7 @@ input {
   gap: 0.55rem;
   font-family: var(--font-mono);
   font-size: 0.68rem;
+  color: var(--ink);
 }
 
 .score-bar-track {

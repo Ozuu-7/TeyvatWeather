@@ -1,5 +1,8 @@
 import type { ElementId, ElementMeta } from '../types';
 
+const BASE = import.meta.env.BASE_URL || './';
+const nationImg = (id: ElementId) => `${BASE}nations/${id}.webp`;
+
 /**
  * Verified canonical lore notes written in original archival prose.
  * Sources cross-checked in SOURCES.md (never invented lore).
@@ -22,8 +25,7 @@ export const ELEMENTS_LORE: Record<ElementId, ElementMeta> = {
     almanacMarginNote: 'Fontaine rain falls straight until the plateau winds turn it sideways.',
     sourceLabel: 'Archon Quest Ch. IV Act V & Varunada Lazurite',
     sourceUrl: 'https://genshin-impact.fandom.com/wiki/Fontaine',
-    sceneImageUrl:
-      'https://static.wikia.nocookie.net/gensin-impact/images/d/d8/Ride_the_Waves_to_a_Rendezvous_in_Fontaine_Court_of_Fontaine_Concept_Art.png/revision/latest/scale-to-width-down/1600?cb=20230904084510',
+    sceneImageUrl: nationImg('hydro'),
     sceneLandmark: 'Court of Fontaine · Palais Mermonia & Aqueducts',
     sceneCredit: 'Official Concept Art © HoYoverse (via Genshin Impact Wiki)',
     sliceSceneReady: true,
@@ -44,8 +46,7 @@ export const ELEMENTS_LORE: Record<ElementId, ElementMeta> = {
     almanacMarginNote: 'Full Inazuma engraved shrine scene arrives in Milestone 4.',
     sourceLabel: 'Archon Quest Ch. II & Vajrada Amethyst',
     sourceUrl: 'https://genshin-impact.fandom.com/wiki/Inazuma',
-    sceneImageUrl:
-      'https://static.wikia.nocookie.net/gensin-impact/images/a/ad/Grand_Narukami_Shrine_Concept_Art.png/revision/latest/scale-to-width-down/1600?cb=20230205032710',
+    sceneImageUrl: nationImg('electro'),
     sceneLandmark: 'Grand Narukami Shrine · Mt. Yougou, Inazuma',
     sceneCredit: 'Official Concept Art © HoYoverse (via Genshin Impact Wiki)',
     sliceSceneReady: true,
@@ -66,8 +67,7 @@ export const ELEMENTS_LORE: Record<ElementId, ElementMeta> = {
     almanacMarginNote: 'Full Snezhnaya palace engraving arrives in Milestone 4.',
     sourceLabel: 'Shivada Jade Gemstone & Travail Preview',
     sourceUrl: 'https://genshin-impact.fandom.com/wiki/Snezhnaya',
-    sceneImageUrl:
-      'https://static.wikia.nocookie.net/gensin-impact/images/5/55/Palace_in_Snezhnaya.png/revision/latest/scale-to-width-down/1600?cb=20220814064759',
+    sceneImageUrl: nationImg('cryo'),
     sceneLandmark: 'Zapolyarny Palace · Frozen Peaks of Snezhnaya',
     sceneCredit: 'Official Art © HoYoverse (via Genshin Impact Wiki)',
     sliceSceneReady: true,
@@ -88,8 +88,7 @@ export const ELEMENTS_LORE: Record<ElementId, ElementMeta> = {
     almanacMarginNote: 'Full Natlan obsidian canyon scene arrives in Milestone 4.',
     sourceLabel: 'Archon Quest Ch. V & Agnidus Agate',
     sourceUrl: 'https://genshin-impact.fandom.com/wiki/Natlan',
-    sceneImageUrl:
-      'https://static.wikia.nocookie.net/gensin-impact/images/e/e6/Sacred_Flame.png/revision/latest/scale-to-width-down/1600?cb=20240829093955',
+    sceneImageUrl: nationImg('pyro'),
     sceneLandmark: 'Stadium of the Sacred Flame · Natlan',
     sceneCredit: 'Official Art © HoYoverse (via Genshin Impact Wiki)',
     sliceSceneReady: true,
@@ -110,8 +109,7 @@ export const ELEMENTS_LORE: Record<ElementId, ElementMeta> = {
     almanacMarginNote: 'Full Mondstadt windmill & cathedral plate arrives in Milestone 4.',
     sourceLabel: 'Prologue Acts I–III & Vayuda Turquoise',
     sourceUrl: 'https://genshin-impact.fandom.com/wiki/Mondstadt',
-    sceneImageUrl:
-      'https://static.wikia.nocookie.net/gensin-impact/images/a/ab/Starfell_Valley_Concept_Art.png/revision/latest/scale-to-width-down/1600?cb=20231121025646',
+    sceneImageUrl: nationImg('anemo'),
     sceneLandmark: 'Starfell Valley & Cider Lake · Mondstadt',
     sceneCredit: 'Official Concept Art © HoYoverse (via Genshin Impact Wiki)',
     sliceSceneReady: true,
@@ -132,8 +130,7 @@ export const ELEMENTS_LORE: Record<ElementId, ElementMeta> = {
     almanacMarginNote: 'Full Sumeru canopy engraving arrives in Milestone 4.',
     sourceLabel: 'Archon Quest Ch. III & Nagadus Emerald',
     sourceUrl: 'https://genshin-impact.fandom.com/wiki/Sumeru',
-    sceneImageUrl:
-      'https://static.wikia.nocookie.net/gensin-impact/images/6/68/Sumeru_City.png/revision/latest/scale-to-width-down/1600?cb=20220815102704',
+    sceneImageUrl: nationImg('dendro'),
     sceneLandmark: 'Sumeru City & The Divine Tree · Avidya Forest',
     sceneCredit: 'Official Art © HoYoverse (via Genshin Impact Wiki)',
     sliceSceneReady: true,
@@ -154,8 +151,7 @@ export const ELEMENTS_LORE: Record<ElementId, ElementMeta> = {
     almanacMarginNote: 'Full Liyue karst peaks engraving arrives in Milestone 4.',
     sourceLabel: 'Archon Quest Ch. I & Prithiva Topaz',
     sourceUrl: 'https://genshin-impact.fandom.com/wiki/Liyue',
-    sceneImageUrl:
-      'https://static.wikia.nocookie.net/gensin-impact/images/f/f2/Liyue_Harbor_Concept_Art.png/revision/latest/scale-to-width-down/1600?cb=20231120234347',
+    sceneImageUrl: nationImg('geo'),
     sceneLandmark: 'Liyue Harbor & Mt. Tianheng · Liyue',
     sceneCredit: 'Official Concept Art © HoYoverse (via Genshin Impact Wiki)',
     sliceSceneReady: true,

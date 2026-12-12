@@ -183,16 +183,16 @@ const FRAGMENT_SHADER = /* glsl */ `
       }
     }
 
-    // 2. Soft Drifting Cloud / Atmospheric Mist Veils (driven by real cloudCover & visibility)
+    // 2. Soft Drifting Cloud / Atmospheric Mist Veils (subtle so nation vista always stays vivid)
     if (uClouds > 0.15 || uFog > 0.15) {
       vec2 mUv = vec2(uv.x * aspect * 1.8 - uTime * 0.025 * uWindSpeed, uv.y * 2.2) + parallax;
       float mistNoise = fbm(mUv * 1.7);
-      float topCloud = smoothstep(0.48, 0.95, uv.y) * uClouds * 0.34;
-      float lowFog = smoothstep(0.55, 0.05, uv.y) * uFog * 0.38;
-      float veilAlpha = clamp((topCloud + lowFog) * smoothstep(0.32, 0.78, mistNoise), 0.0, 0.52);
-      vec3 veilCol = mix(vec3(0.14, 0.2, 0.28), vec3(0.92, 0.92, 0.9), smoothstep(-0.15, 0.3, uSolarElev));
-      outCol = mix(outCol, veilCol, veilAlpha);
-      outAlpha = clamp(outAlpha + veilAlpha, 0.0, 0.85);
+      float topCloud = smoothstep(0.55, 0.96, uv.y) * uClouds * 0.18;
+      float lowFog = smoothstep(0.45, 0.04, uv.y) * uFog * 0.22;
+      float veilAlpha = clamp((topCloud + lowFog) * smoothstep(0.35, 0.8, mistNoise), 0.0, 0.22);
+      vec3 veilCol = mix(vec3(0.18, 0.26, 0.36), vec3(0.92, 0.92, 0.9), smoothstep(-0.15, 0.3, uSolarElev));
+      outCol += veilCol * veilAlpha;
+      outAlpha = clamp(outAlpha + veilAlpha, 0.0, 0.75);
     }
 
     // 3. Soft Drifting Elemental Atmospheric Motes (gentle, cohesive, never noisy)
@@ -251,7 +251,7 @@ export const SkyWindowCanvas: React.FC<SkySceneProps> = (props) => {
       renderer = new THREE.WebGLRenderer({
         antialias: false,
         alpha: true,
-        premultipliedAlpha: false,
+        premultipliedAlpha: true,
         powerPreference: 'high-performance',
       });
     } catch {
