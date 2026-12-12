@@ -9,7 +9,7 @@ A real-time weather observatory that turns your actual local sky into a living *
 - **Real-Time Open-Meteo Integration (No API Key)**: Client-only Weather Forecast + Geocoding API calls with 12-minute `localStorage` caching, debounced city search (`⌘K`), browser geolocation opt-in, saved favorite observatories, and graceful offline fallbacks.
 - **Deterministic Weather-to-Teyvat Scoring Engine (`MAPPING.md`)**: Maps temperature, apparent temperature, rain/snowfall, humidity, wind speed/gusts, pressure, visibility, cloud cover, and UV index deterministically across all 7 elements (**Hydro, Electro, Cryo, Pyro, Anemo, Dendro, Geo**) and canonical Elemental Reactions (*Frozen, Electro-Charged, Vaporize, Bloom, Melt, Swirl, Crystallize*, etc.).
 - **Living Three.js GLSL Sky Window**: Real-time solar elevation lighting (day, twilight, night), accurate synodic moon phase disc + twinkling starfield, volumetric FBM cloud decks driven by real cloud cover & wind, angled rain/snow streaks, Fontaine basin ripples, and layered SVG parallax engravings (with automatic 2D Canvas / `prefers-reduced-motion` fallback).
-- **Editorial Almanac Layout**: Ruled hairline telemetry grid, concentric Wind/Solar/Lunar `AstroDial`, Plain-Language Sky Log (screen-reader friendly), 7-Day Live Open-Meteo Preview, Metric/Imperial (`°C / °F`) toggle, and a live Design System Style Tile (`#/style-tile`).
+- **Editorial Almanac Layout**: Ruled hairline telemetry grid, concentric Wind/Solar/Lunar `AstroDial`, Plain-Language Sky Log (screen-reader friendly), 7-Day Live Open-Meteo Preview, and Metric/Imperial (`°C / °F`) toggle.
 
 ---
 

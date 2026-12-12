@@ -137,8 +137,8 @@ export const useAlmanacStore = create<AlmanacState>((set, get) => ({
 
   init: async () => {
     const hash = window.location.hash.replace(/^#\/?/, '');
-    if (hash === 'style-tile' || hash === 'credits') {
-      set({ route: hash });
+    if (hash === 'credits') {
+      set({ route: 'credits' });
     }
     await get().selectLocation(get().location);
   },

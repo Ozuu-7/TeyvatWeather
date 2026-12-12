@@ -2,7 +2,6 @@ import React, { useEffect } from 'react';
 import Lenis from 'lenis';
 import { useAlmanacStore } from './modules/almanac/state/useAlmanacStore';
 import { AlmanacView } from './modules/almanac/views/AlmanacView';
-import { StyleTileView } from './modules/almanac/views/StyleTileView';
 import { CreditsView } from './modules/almanac/views/CreditsView';
 import { CitySearchModal } from './modules/almanac/components/CitySearchModal';
 import { FourPointStar } from './shared/components/AlmanacArt';
@@ -23,7 +22,7 @@ export const App: React.FC = () => {
     void init();
     const onHash = () => {
       const h = window.location.hash.replace(/^#\/?/, '');
-      if (h === 'style-tile' || h === 'credits') setRoute(h);
+      if (h === 'credits') setRoute('credits');
       else setRoute('almanac');
     };
     const onKey = (e: KeyboardEvent) => {
@@ -91,13 +90,6 @@ export const App: React.FC = () => {
             </button>
             <button
               type="button"
-              className={`pill-nav__btn ${route === 'style-tile' ? 'pill-nav__btn--active' : ''}`}
-              onClick={() => setRoute('style-tile')}
-            >
-              Style Tile
-            </button>
-            <button
-              type="button"
               className={`pill-nav__btn ${route === 'credits' ? 'pill-nav__btn--active' : ''}`}
               onClick={() => setRoute('credits')}
             >
@@ -128,7 +120,6 @@ export const App: React.FC = () => {
 
       <main className="almanac-main">
         {route === 'almanac' && <AlmanacView />}
-        {route === 'style-tile' && <StyleTileView />}
         {route === 'credits' && <CreditsView />}
 
         <footer className="almanac-footer">

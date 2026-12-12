@@ -117,10 +117,10 @@ async function run() {
       await page.screenshot({ path: path.join(OUT_DIR, `06-desktop-city-${slug}.png`) });
     }
 
-    // 5. Style Tile Desktop
-    await page.getByRole('button', { name: 'Style Tile' }).click();
-    await page.waitForTimeout(600);
-    await page.screenshot({ path: path.join(OUT_DIR, '07-desktop-style-tile.png'), fullPage: true });
+    // 5. Credits Desktop
+    await page.getByRole('button', { name: 'Credits' }).click();
+    await page.waitForTimeout(450);
+    await page.screenshot({ path: path.join(OUT_DIR, '07-desktop-credits.png'), fullPage: true });
 
     // 6. Mobile Viewport (390×844)
     const mobCtx = await browser.newContext({
