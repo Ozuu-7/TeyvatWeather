@@ -1,0 +1,183 @@
+/* ==========================================================================
+   TEYVAT ALMANAC — SHARED DESIGN SYSTEM TOKENS
+   Concept: "The Traveler's Field Almanac"
+   Warm dotted archival paper + obsidian night observatory + 7 element inks
+   ========================================================================== */
+
+:root {
+  /* ── Paper & Ink Surfaces (Daylight Almanac) ── */
+  --paper: #f3ece0;
+  --paper-raised: #faf5ec;
+  --paper-sunken: #e7decb;
+  --paper-dot: rgba(24, 21, 18, 0.085);
+  --ink: #171411;
+  --ink-muted: #514a42;
+  --ink-faint: #7b7267;
+  --rule: rgba(23, 20, 17, 0.22);
+  --rule-strong: #171411;
+  --hard-shadow: 3px 3px 0 #171411;
+  --glass-bg: rgba(250, 245, 236, 0.62);
+  --glass-border: rgba(23, 20, 17, 0.24);
+  --glass-ink: #171411;
+  --badge-bg: #171411;
+  --badge-ink: #f3ece0;
+
+  /* ── Default Element Palette: Hydro / Fontaine ── */
+  --accent: #146387;
+  --accent-bright: #2488b5;
+  --accent-secondary: #b58c3e;
+  --accent-tint: rgba(20, 99, 135, 0.11);
+  --accent-ink: #f7f4ec;
+  --bloom-a: rgba(36, 136, 181, 0.22);
+  --bloom-b: rgba(181, 140, 62, 0.14);
+
+  /* ── Typography Roles ── */
+  --font-display: 'Syne', 'Helvetica Neue', sans-serif;
+  --font-pixel: 'Silkscreen', 'Space Mono', monospace;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-editorial: 'Newsreader', Georgia, serif;
+  --font-margin: 'Caveat', cursive;
+
+  /* ── Spacing & Grid ── */
+  --max-width: 1380px;
+  --gutter: clamp(1rem, 2.2vw, 2rem);
+  --cell-pad: clamp(1rem, 1.8vw, 1.55rem);
+  --radius-sharp: 2px;
+  --radius-instrument: 14px;
+  --radius-pill: 999px;
+
+  /* ── Shared Motion System (Single Language Across All Modules) ── */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-instrument: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-med: 460ms;
+  --dur-slow: 820ms;
+}
+
+/* ── Solar Twilight Phase (Golden/Blue Hour Bridge) ── */
+[data-time-phase='twilight'] {
+  --paper: #ece3d5;
+  --paper-raised: #f5eee2;
+  --paper-sunken: #dfd3c1;
+  --bloom-b: rgba(209, 120, 68, 0.22);
+}
+
+/* ── Solar Night Observatory Mode (Warm Bone Frame + Deep Obsidian Telemetry) ── */
+[data-time-phase='night'] {
+  --paper: #13110f;
+  --paper-raised: #1b1815;
+  --paper-sunken: #0d0b0a;
+  --paper-dot: rgba(239, 233, 220, 0.08);
+  --ink: #efe9dc;
+  --ink-muted: #b6ada0;
+  --ink-faint: #847b70;
+  --rule: rgba(239, 233, 220, 0.2);
+  --rule-strong: #efe9dc;
+  --hard-shadow: 3px 3px 0 rgba(239, 233, 220, 0.85);
+  --glass-bg: rgba(19, 17, 15, 0.64);
+  --glass-border: rgba(239, 233, 220, 0.26);
+  --glass-ink: #efe9dc;
+  --badge-bg: #efe9dc;
+  --badge-ink: #13110f;
+}
+
+/* ── Per-Element Tinting Systems (All 7 Cohesive Palettes Ready) ── */
+[data-element='hydro'] {
+  --accent: #146387;
+  --accent-bright: #3399c6;
+  --accent-secondary: #b58c3e;
+  --accent-tint: rgba(20, 99, 135, 0.12);
+  --bloom-a: rgba(36, 136, 181, 0.24);
+  --bloom-b: rgba(181, 140, 62, 0.14);
+}
+[data-time-phase='night'][data-element='hydro'] {
+  --accent: #4fb3df;
+  --accent-bright: #79ccf0;
+  --accent-secondary: #d7b268;
+  --accent-tint: rgba(79, 179, 223, 0.14);
+  --accent-ink: #0f171c;
+}
+
+[data-element='anemo'] {
+  --accent: #1f7a68;
+  --accent-bright: #37a68e;
+  --accent-secondary: #c49b4e;
+  --accent-tint: rgba(31, 122, 104, 0.12);
+  --bloom-a: rgba(55, 166, 142, 0.22);
+  --bloom-b: rgba(196, 155, 78, 0.14);
+}
+[data-time-phase='night'][data-element='anemo'] {
+  --accent: #5cd0b6;
+  --accent-bright: #84e2cd;
+  --accent-ink: #0c1a17;
+}
+
+[data-element='geo'] {
+  --accent: #9c6b1c;
+  --accent-bright: #c78f2e;
+  --accent-secondary: #5d4a36;
+  --accent-tint: rgba(156, 107, 28, 0.13);
+  --bloom-a: rgba(199, 143, 46, 0.24);
+  --bloom-b: rgba(133, 98, 59, 0.15);
+}
+[data-time-phase='night'][data-element='geo'] {
+  --accent: #e0af52;
+  --accent-bright: #f2c979;
+  --accent-ink: #1a1409;
+}
+
+[data-element='electro'] {
+  --accent: #68388a;
+  --accent-bright: #8f56b8;
+  --accent-secondary: #c95f44;
+  --accent-tint: rgba(104, 56, 138, 0.12);
+  --bloom-a: rgba(143, 86, 184, 0.22);
+  --bloom-b: rgba(201, 95, 68, 0.14);
+}
+[data-time-phase='night'][data-element='electro'] {
+  --accent: #b784e0;
+  --accent-bright: #cf9ff5;
+  --accent-ink: #170e1f;
+}
+
+[data-element='dendro'] {
+  --accent: #3d7529;
+  --accent-bright: #5ea142;
+  --accent-secondary: #b89146;
+  --accent-tint: rgba(61, 117, 41, 0.12);
+  --bloom-a: rgba(94, 161, 66, 0.22);
+  --bloom-b: rgba(184, 145, 70, 0.14);
+}
+[data-time-phase='night'][data-element='dendro'] {
+  --accent: #82cc64;
+  --accent-bright: #a3e089;
+  --accent-ink: #101c0b;
+}
+
+[data-element='pyro'] {
+  --accent: #c4441e;
+  --accent-bright: #e36136;
+  --accent-secondary: #d49635;
+  --accent-tint: rgba(196, 68, 30, 0.12);
+  --bloom-a: rgba(227, 97, 54, 0.24);
+  --bloom-b: rgba(212, 150, 53, 0.16);
+}
+[data-time-phase='night'][data-element='pyro'] {
+  --accent: #f0764f;
+  --accent-bright: #ff9470;
+  --accent-ink: #1e0d07;
+}
+
+[data-element='cryo'] {
+  --accent: #316c85;
+  --accent-bright: #5ca2be;
+  --accent-secondary: #8ea6b8;
+  --accent-tint: rgba(49, 108, 133, 0.12);
+  --bloom-a: rgba(92, 162, 190, 0.24);
+  --bloom-b: rgba(169, 199, 214, 0.18);
+}
+[data-time-phase='night'][data-element='cryo'] {
+  --accent: #8dd3ed;
+  --accent-bright: #b4e5f7;
+  --accent-ink: #0d181e;
+}

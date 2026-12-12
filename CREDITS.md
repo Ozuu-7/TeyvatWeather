@@ -1,0 +1,23 @@
+# Credits, Attribution & Legal Notice
+
+**TEYVAT ALMANAC** is a **non-commercial, unofficial fan project**.
+
+## Weather Data Attribution (CC BY 4.0)
+- **Open-Meteo** (https://open-meteo.com/) — Free non-commercial Weather Forecast API and Geocoding API, licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**, aggregating national meteorological services including NOAA, DWD, ECMWF, and Météo-France.
+- **Safety Disclaimer**: Weather readings and elemental interpretations shown here are for creative exploration only and are **not** official forecasts or emergency safety alerts.
+
+## Game Intellectual Property
+- **HoYoverse / COGNOSPHERE PTE. LTD.** — *Genshin Impact*, Teyvat, the Seven Elements, nation names, characters, and canonical lore are trademarks and copyrights of HoYoverse.
+- The weather-to-element scoring rules are an original fan interpretation and not official lore. No ripped game art is used; all landmark engravings, astrolabe dials, stamps, and shaders are 100% original creations.
+
+## Typography (SIL Open Font License)
+- **Syne** (Bonjour Monde) — Wide architectural display headings
+- **Silkscreen** (Jason Kottke) — Pixel-instrument telemetry numerals & tags
+- **Space Mono** (Colophon Foundry) — Monospace coordinates, tables & timestamps
+- **Newsreader** (Production Type) — Optical-size editorial serif for lore notes
+- **Caveat** (Impallari Type) — Handwritten field almanac marginalia
+
+## Open-Source Libraries (MIT)
+- **React**, **Vite**, **TypeScript**, **Zustand**
+- **Three.js** — Custom WebGL GLSL sky, cloud, rain, moon & caustic shaders
+- **GSAP** & **Lenis** — Motion choreography & smooth scrolling
