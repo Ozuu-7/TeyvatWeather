@@ -46,7 +46,11 @@ Open-Meteo non-commercial free tier (CC BY 4.0, no ads, no subscriptions):
 
 ---
 
-## 4. Module B (Skyguessr) Planned 7-Guess Hint Ladder (Queued After Wayfinder Review)
+## 4. Module B (Skyguessr) Implemented 7-Guess Hint Ladder & Bank Budget
+
+- **Static Puzzle Bank (`public/data/puzzles.json`)**: `366` historical puzzles generated via Open-Meteo Historical Forecast API (`3` seasonal 14-day windows × `180` cities × `10` vars = `540` weighted calls total, `5.4%` of one day's free quota).
+- **Balance**: `50–53` puzzles per element across all 7 elements, `57–63` per continent, `122` per difficulty tier (`standard`, `traveler`, `archivist`).
+- **Rollover**: Strict `00:00 UTC` daily rollover with live countdown; Endless Mode draws from either the 366-puzzle bank or the static Wayfinder snapshot (`0` live visitor API calls).
 
 | Guess # | Element Glyph Lit | Escalating Hint Revealed After Wrong Guess |
 |---|---|---|
@@ -65,4 +69,4 @@ Open-Meteo non-commercial free tier (CC BY 4.0, no ads, no subscriptions):
 
 1. **Rename to "Teyvat Weather"** across entire repo + Web Manifest + Open Graph meta.
 2. **Module A — Wayfinder**: 180 GeoNames cities, `scripts/build-snapshot.mjs`, GitHub Actions cron + keepalive, Cloudflare Plan B doc, Wayfinder UI, Hyperspace Fast-Travel Tunnel transition, live real-data verification, failure-fallback test, desktop & mobile screenshots, updated README + Setup Checklist. → **STOP FOR USER REVIEW.**
-3. **Module B — Skyguessr (Daily + Endless)**: After approval of Module A.
+3. **Module B — Skyguessr (Daily + Endless)**: **DONE** — 366-day historical bank, 7-element guess strip, Haversine distance & 8-way compass bearings, 7-step hint ladder, diacritic-safe autocomplete, Endless mode, spoiler-free share card, local stats/streaks, first-time tutorial, 10-day fairness audit, and Playwright zero-API verification.

@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "snapshot": "node scripts/build-snapshot.mjs",
+    "puzzles": "node scripts/build-puzzles.mjs",
     "audit:visual": "node scripts/visual-audit.mjs"
   },
   "dependencies": {

@@ -79,6 +79,9 @@ export const useAlmanacStore = create<AlmanacState>((set, get) => ({
   setRoute: (route) => {
     window.location.hash = route === 'weather' ? '#/' : `#/${route}`;
     set({ route });
+    if (route === 'weather' && !get().weather) {
+      void get().selectLocation(get().location);
+    }
   },
 
   setSearchOpen: (searchOpen) => set({ searchOpen }),
@@ -156,8 +159,9 @@ export const useAlmanacStore = create<AlmanacState>((set, get) => ({
 
   init: async () => {
     const hash = window.location.hash.replace(/^#\/?/, '');
-    if (hash === 'wayfinder' || hash === 'credits') {
-      set({ route: hash });
+    if (hash === 'wayfinder' || hash === 'skyguessr' || hash === 'credits') {
+      set({ route: hash, loading: false });
+      return;
     }
     await get().selectLocation(get().location);
   },
