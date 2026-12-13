@@ -11,3 +11,8 @@ playwright-report/
 test-results/
 .DS_Store
 Thumbs.db
+
+# Internal planning & agent notes
+PLAN.md
+PROGRESS.md
+SOURCES.md

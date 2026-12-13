@@ -300,7 +300,7 @@ export const SkyguessrView: React.FC = () => {
           <div className="masthead-kicker">
             <span className="mono-tag mono-tag--accent">
               <ElementGlyph element={activePuzzle?.element ?? 'hydro'} size={14} />
-              MODULE B · SKYGUESSR
+              SKYGUESSR
             </span>
             {mode === 'daily' ? (
               <span className="mono-micro">
@@ -847,7 +847,7 @@ export const SkyguessrView: React.FC = () => {
               <FourPointStar size={14} />
               <span className="band-divider__outline">DISTANCE & BEARING</span>
               <FourPointStar size={14} />
-              <span className="band-divider__solid">ZERO RUNTIME API</span>
+              <span className="band-divider__solid">SEVEN ELEMENTS</span>
             </div>
           </div>
 
@@ -989,9 +989,6 @@ export const SkyguessrView: React.FC = () => {
                 </li>
                 <li>
                   <strong>Daily vs. Endless:</strong> Everyone worldwide gets the same Daily Puzzle, rolling over cleanly at <strong>00:00 UTC</strong>. Switch to Endless Mode anytime for unlimited rounds.
-                </li>
-                <li>
-                  <strong>Zero Live API Calls:</strong> All puzzles are served from static pre-generated historical weather data and the Wayfinder snapshot.
                 </li>
               </ul>
               <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: '1rem' }}>

@@ -111,7 +111,7 @@ export const WayfinderView: React.FC = () => {
           <div className="masthead-kicker">
             <span className="mono-tag mono-tag--accent">
               <ElementGlyph element={selectedEl} size={14} />
-              MODULE A · WAYFINDER
+              WAYFINDER
             </span>
             <span className="mono-micro">
               {loaded

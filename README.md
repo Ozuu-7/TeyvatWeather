@@ -13,11 +13,11 @@ Your real local weather, mapped to Teyvat's seven elements, nations, and living 
 |---|---|
 | ![Teyvat Weather showing Hydro and Fontaine with live daylight rain and Vaporize reaction](docs/screenshots/main-hydro-fontaine.png) | ![Teyvat Weather showing Pyro and Natlan with live hot weather and Pyro Swirl reaction](docs/screenshots/main-pyro-natlan.png) |
 
-| Cryo · Snezhnaya (Night Observatory) | Module A · Wayfinder (180 Global Cities) |
+| Cryo · Snezhnaya (Night Observatory) | Wayfinder (180 Global Cities) |
 |---|---|
 | ![Teyvat Weather showing Cryo and Snezhnaya in Night Observatory mode with Zapolyarny Palace](docs/screenshots/main-cryo-snezhnaya.png) | ![Wayfinder showing live city cards filtered by Teyvat element with zero visitor API calls](docs/screenshots/wayfinder-desktop.png) |
 
-| Module B · Skyguessr (Daily & Endless) | Mobile · Skyguessr (`390×844`) |
+| Skyguessr (Daily & Endless) | Mobile · Skyguessr (`390×844`) |
 |---|---|
 | ![Skyguessr mystery sky game showing glowing elemental glyphs, unlocked clues, and Haversine compass bearings](docs/screenshots/skyguessr-desktop.png) | ![Mobile view of Skyguessr mystery sky and elemental guess strip](docs/screenshots/skyguessr-mobile.png) |
 
@@ -31,8 +31,8 @@ Your real local weather, mapped to Teyvat's seven elements, nations, and living 
 
 - **Live Weather Observatory**: Reads your local sky (opt-in browser geolocation or debounced city search via `⌘K`) and maps conditions deterministically to one of Teyvat's seven elements and elemental reactions (*Vaporize, Frozen, Electro-Charged, Bloom, Melt, Swirl, Crystallize*, etc.) using the transparent scoring engine in [MAPPING.md](MAPPING.md).
 - **Living Three.js Weather Layer & Real Solar Lighting**: Renders real-time GPU rain streaks, snowfall, drifting mist, twinkling night stars, accurate synodic moon phase disc, and solar day/twilight/night color grading over all seven nations' landscapes (with automatic `prefers-reduced-motion` fallback).
-- **Module A — Wayfinder (Zero Visitor API Calls)**: Browse **180 curated GeoNames cities** across all 6 inhabited continents and extreme climates, filtered by live element with real-time counts, instant **Shuffle** (zero network calls), closest-match fallback when an element has no exact matches, and a **Hyperspace Fast-Travel Tunnel** into any city's live sky.
-- **Module B — Skyguessr (Daily + Endless · Zero Visitor API Calls)**: Wordle/Worldle-style weather guessing game where you identify a mystery city from its Teyvat sky in **7 elemental guesses** (`Hydro → Anemo → Geo → Electro → Dendro → Pyro → Cryo`). Each wrong guess logs Haversine distance + 8-way compass bearing and unlocks the next clue in an escalating 7-step ladder. Includes a **366-puzzle historical Daily bank** (global `00:00 UTC` rollover), **Endless Mode** (historical bank or live Wayfinder snapshot), spoiler-free clipboard share grid, local streaks & stats, and a first-time tutorial.
+- **Wayfinder (Zero Visitor API Calls)**: Browse **180 curated GeoNames cities** across all 6 inhabited continents and extreme climates, filtered by live element with real-time counts, instant **Shuffle** (zero network calls), closest-match fallback when an element has no exact matches, and a **Hyperspace Fast-Travel Tunnel** into any city's live sky.
+- **Skyguessr (Daily + Endless · Zero Visitor API Calls)**: Wordle/Worldle-style weather guessing game where you identify a mystery city from its Teyvat sky in **7 elemental guesses** (`Hydro → Anemo → Geo → Electro → Dendro → Pyro → Cryo`). Each wrong guess logs Haversine distance + 8-way compass bearing and unlocks the next clue in an escalating 7-step ladder. Includes a **366-puzzle historical Daily bank** (global `00:00 UTC` rollover), **Endless Mode** (historical bank or live Wayfinder snapshot), spoiler-free clipboard share grid, local streaks & stats, and a first-time tutorial.
 
 ---
 
@@ -102,4 +102,4 @@ Configure `VITE_BASE_PATH` or `VITE_SNAPSHOT_URL` via `.env` (see [.env.example]
 
 - **Weather Data**: [Weather data by Open-Meteo.com](https://open-meteo.com/) (**CC BY 4.0**). Forecasts and elemental readings are for creative exploration only and are **not** guarantees or emergency safety alerts.
 - **City Dataset**: [GeoNames.org](https://www.geonames.org/) (**CC BY 4.0**).
-- **Game IP**: *Genshin Impact*, Teyvat, the Seven Elements, and official regional concept art are trademarks and copyrights of **HoYoverse / COGNOSPHERE PTE. LTD.** Weather-to-element mappings are an original fan interpretation ([MAPPING.md](MAPPING.md)), not official lore. Full credits in [CREDITS.md](CREDITS.md) and [SOURCES.md](SOURCES.md).
+- **Game IP**: *Genshin Impact*, Teyvat, the Seven Elements, and official regional concept art are trademarks and copyrights of **HoYoverse / COGNOSPHERE PTE. LTD.** Weather-to-element mappings are an original fan interpretation ([MAPPING.md](MAPPING.md)), not official lore. Full credits in [CREDITS.md](CREDITS.md).

@@ -629,8 +629,8 @@ input {
 }
 
 .band-divider__outline {
-  color: transparent;
-  -webkit-text-stroke: 1.25px var(--ink);
+  color: var(--ink);
+  opacity: 0.86;
 }
 
 .band-divider__solid {
