@@ -1,0 +1,17 @@
+{
+  "name": "Teyvat Weather",
+  "short_name": "Teyvat Weather",
+  "description": "Your real local weather mapped to Teyvat's seven elements, nations, and living skies.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#13110f",
+  "theme_color": "#146387",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

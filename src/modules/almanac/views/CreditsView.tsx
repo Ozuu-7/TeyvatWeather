@@ -21,11 +21,18 @@ export const CreditsView: React.FC = () => (
           <span className="mono-micro">WEATHER DATA · CC BY 4.0</span>
         </div>
         <p className="lore-prose">
-          All live weather and geocoding data are provided client-side by{' '}
+          All live weather and geocoding data are provided by{' '}
           <a href="https://open-meteo.com/" target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>
             Open-Meteo.com
           </a>{' '}
-          under the Creative Commons Attribution 4.0 International (CC BY 4.0) license, drawing from national weather services including NOAA, DWD, ECMWF, and Météo-France.
+          under the Creative Commons Attribution 4.0 International (CC BY 4.0) license, drawing from national weather services including NOAA, DWD, ECMWF, and Météo-France. Wayfinder reads a static pre-built snapshot updated on a schedule with zero live API calls from visitors.
+        </p>
+        <p className="lore-prose" style={{ fontSize: '0.96rem' }}>
+          Curated global city coordinates, populations, and timezones are sourced from{' '}
+          <a href="https://www.geonames.org/" target="_blank" rel="noreferrer" style={{ color: 'var(--accent)' }}>
+            GeoNames.org
+          </a>{' '}
+          under the Creative Commons Attribution 4.0 International (CC BY 4.0) license.
         </p>
         <p className="cell-caption">
           <strong>Safety Notice:</strong> Weather readings and elemental interpretations on this site are for creative exploration only and are <strong>not</strong> official forecasts or emergency safety alerts.

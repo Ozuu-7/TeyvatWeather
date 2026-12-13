@@ -3,7 +3,7 @@ import type { DailyForecast, GeoLocation, WeatherBundle } from '../types';
 const FORECAST_API = 'https://api.open-meteo.com/v1/forecast';
 const GEOCODE_API = 'https://geocoding-api.open-meteo.com/v1/search';
 const CACHE_TTL_MS = 12 * 60 * 1000; // 12 minutes to respect Open-Meteo fair-use limit
-const CACHE_PREFIX = 'teyvat-almanac:weather:v1:';
+const CACHE_PREFIX = 'teyvat-weather:weather:v1:';
 
 export const PRESET_LOCATIONS: GeoLocation[] = [
   {

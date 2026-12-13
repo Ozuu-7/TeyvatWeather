@@ -1,9 +1,10 @@
 # Credits, Attribution & Legal Notice
 
-**TEYVAT ALMANAC** is a **non-commercial, unofficial fan project**.
+**Teyvat Weather** is a **non-commercial, unofficial fan project**.
 
-## Weather Data Attribution (CC BY 4.0)
+## Weather & Geographic Data Attribution (CC BY 4.0)
 - **Open-Meteo** (https://open-meteo.com/) — Free non-commercial Weather Forecast API and Geocoding API, licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**, aggregating national meteorological services including NOAA, DWD, ECMWF, and Météo-France.
+- **GeoNames** (https://www.geonames.org/) — Curated global city coordinates, populations, and timezone reference data licensed under **Creative Commons Attribution 4.0 International (CC BY 4.0)**.
 - **Safety Disclaimer**: Weather readings and elemental interpretations shown here are for creative exploration only and are **not** official forecasts or emergency safety alerts.
 
 ## Game Intellectual Property & Landscape Artwork
@@ -15,7 +16,7 @@
 - **Silkscreen** (Jason Kottke) — Pixel-instrument telemetry numerals & tags
 - **Space Mono** (Colophon Foundry) — Monospace coordinates, tables & timestamps
 - **Newsreader** (Production Type) — Optical-size editorial serif for lore notes
-- **Caveat** (Impallari Type) — Handwritten field almanac marginalia
+- **Caveat** (Impallari Type) — Handwritten field marginalia
 
 ## Open-Source Libraries (MIT)
 - **React**, **Vite**, **TypeScript**, **Zustand**

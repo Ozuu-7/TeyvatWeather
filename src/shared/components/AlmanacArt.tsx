@@ -112,7 +112,7 @@ export const StampSeal: React.FC<{
   bottomText?: string;
   centerCode: string;
 }> = ({
-  topText = 'TEYVAT ALMANAC · LIVE SKY',
+  topText = 'TEYVAT WEATHER · LIVE SKY',
   bottomText = 'FAN INTERPRETATION · CC BY 4.0',
   centerCode,
 }) => (

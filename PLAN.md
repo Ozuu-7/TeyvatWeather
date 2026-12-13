@@ -1,98 +1,68 @@
-# TEYVAT ALMANAC — Master Plan, Moodboard & Motion Architecture
+# TEYVAT WEATHER — Master Plan, Data Pipeline & Extension Architecture
 
-> **Working Title**: *TEYVAT ALMANAC* — "The Traveler's Field Almanac"
-> **Concept**: Real local weather (Open-Meteo, zero API key, client-only) transformed into a living, shader-driven Teyvat sky, element, nation, elemental reaction, and shareable *Vision of the Day* plate — framed as a tactile printed astronomical field almanac fused with precision telemetry instruments.
+> **Project Name**: **Teyvat Weather** (renamed from *Teyvat Almanac*)
+> **Concept**: Real local weather transformed into a living, shader-driven Teyvat element, nation, and sky scene — now expanding with two zero-visitor-API modules: **Module A (Wayfinder)** and **Module B (Skyguessr)**.
 
 ---
 
-## 1. Stack Choice & Justification
+## 1. Old Name Audit ("Teyvat Almanac" → "Teyvat Weather")
 
-| Layer | Technology | Rationale |
+Every instance of the old name audited and updated:
+- `index.html`: `<title>`, `<meta name="description">`, Open Graph & Twitter meta tags, web manifest link.
+- `public/manifest.webmanifest`: newly created PWA/site manifest (`Teyvat Weather`).
+- `package.json`: `"name": "teyvat-weather"`, `"description"`.
+- `src/App.tsx`: brand mark text (`Teyvat Weather`), compact pill navigation (`Weather | Wayfinder | Credits`), footer branding.
+- `src/modules/almanac/views/AlmanacView.tsx`: banner notice (`WEATHER NOTICE`), divider (`WEATHER TELEMETRY`), aria labels.
+- `src/shared/components/AlmanacArt.tsx`: `StampSeal` default text (`TEYVAT WEATHER · LIVE SKY`).
+- `src/modules/almanac/services/openMeteo.ts` & `useAlmanacStore.ts`: `localStorage` keys migrated to `teyvat-weather:*` (with graceful one-way read fallback from legacy `teyvat-almanac:*`).
+- Docs & Legal: `README.md`, `CREDITS.md`, `MAPPING.md`, `SOURCES.md`, `LICENSE`, `PLAN.md`, `PROGRESS.md`.
+
+---
+
+## 2. Hard Constraint: Zero Visitor Weather API Calls for New Modules
+
+Neither **Wayfinder** nor **Skyguessr** ever calls Open-Meteo from a visitor's browser.
+- **Wayfinder** reads a single static `snapshot.json` produced by a scheduled GitHub Actions workflow every 3 hours and published to an orphan `data` branch served by GitHub Pages (with CORS and client `localStorage` caching).
+- **Skyguessr (Module B)** will read a pre-generated static `puzzles.json` bank (365+ daily puzzles built via a one-off historical batch script) and the Wayfinder snapshot for Endless mode.
+- Clicking a city in Wayfinder fast-travels to the main **Weather** observatory, which uses its existing single-city per-user fetch (cached 12 minutes in `localStorage`).
+
+---
+
+## 3. Open-Meteo Free Tier & API Budget (Verified 2026 Terms)
+
+Open-Meteo non-commercial free tier (CC BY 4.0, no ads, no subscriptions):
+- **Limits**: `600` calls/min · `5,000` calls/hour · `10,000` calls/day · `300,000` calls/month.
+- **Weight formula**: `Weight = nLocations × max(1, nDays / 14) × max(1, nVariables / 10)`.
+- **Our Snapshot Query Design**:
+  - **180 curated GeoNames cities** across all 6 inhabited continents and extreme climate zones.
+  - **Exactly 10 current variables** (`temperature_2m, relative_humidity_2m, apparent_temperature, is_day, precipitation, rain, snowfall, weather_code, cloud_cover, wind_speed_10m`) and `forecast_days=1` (no hourly/daily bloat) → **Weight = 1.0 per city**.
+  - **1 run (every 3 hours)**: `180` weighted calls (`30%` of minutely limit, `3.6%` of hourly limit).
+  - **Daily (8 runs/day)**: `1,440` weighted calls (**14.4%** of 10,000/day limit).
+  - **Monthly (30 days)**: `43,200` weighted calls (**14.4%** of 300,000/month limit).
+- **Host & Scheduling Choice**:
+  - **Primary**: GitHub Actions `cron: '0 */3 * * *'` pushing only `snapshot.json` to an orphan `data` branch (served via GitHub Pages). Main branch (`main`) is untouched so main site deployments never re-trigger.
+  - **60-Day Inactivity Protection**: Dedicated `.github/workflows/keepalive.yml` runs monthly to prevent GitHub from silently disabling scheduled workflows on quiet public repos.
+  - **Plan B (Documented in `docs/CLOUDFLARE_PLAN_B.md`)**: Cloudflare Worker + Cron Trigger + Workers KV (`10 ms` CPU limit/invocation, `50` subrequests/invocation, `1,000` KV writes/day, `100,000` KV reads/day, `5` Cron triggers/account).
+
+---
+
+## 4. Module B (Skyguessr) Planned 7-Guess Hint Ladder (Queued After Wayfinder Review)
+
+| Guess # | Element Glyph Lit | Escalating Hint Revealed After Wrong Guess |
 |---|---|---|
-| **Framework & Bundler** | **Vite 6 + React 18 + TypeScript 5.7** | Instant HMR, zero vendor lock-in, pure static host-agnostic `dist/` build, configurable `VITE_ASSET_BASE_URL`, fast code splitting for future modules. |
-| **Living Sky Engine** | **Three.js (custom GLSL shaders)** + 2D Canvas/CSS fallback | Full control over Rayleigh/twilight sky gradients, FBM volumetric cloud decks, GPU rain streaks, water-basin caustics, and procedural moon phase discs at 60fps with zero bloat. |
-| **Motion & Smooth Scroll** | **GSAP 3 + Lenis** | Shared motion token system (`--ease-editorial`, `--ease-snappy`), crisp clip-path reveals, cylinder carousel physics, and buttery inertial scrolling that respects `prefers-reduced-motion`. |
-| **State & Persistence** | **Zustand** + `localStorage` | Lightweight client-only state for weather cache (12 min TTL), saved favorite cities, metric/imperial units, preview overrides, and future module routing — zero backend, zero accounts. |
-| **Weather & Geocoding** | **Open-Meteo Forecast & Geocoding APIs** | Free non-commercial CC BY 4.0 API, no API key required, accurate WMO codes, hourly visibility/UV, daily sunrise/sunset, and global city autocomplete. |
+| **Start (1/7)** | — | Mystery city's live/historical weather rendered as its **Teyvat sky scene** only (+ accessible text description) |
+| **After Guess 1** | Hydro | Exact **temperature & relative humidity** (+ distance & compass bearing from guess) |
+| **After Guess 2** | Anemo | **Local time of day & Northern/Southern hemisphere** |
+| **After Guess 3** | Geo | **Continent** (e.g. South America, Europe, Asia) |
+| **After Guess 4** | Electro | **Climate zone & population bracket** (e.g. Subarctic · 250k–1M) |
+| **After Guess 5** | Dendro | **Primary language & country silhouette / ISO region cue** |
+| **After Guess 6 (Final)** | Pyro | **First letter of the city AND country name** (strong, fair final clue) |
+| **Guess 7** | Cryo | Final attempt — reveals answer + spoiler-free 7-glyph proximity grid & share card |
 
 ---
 
-## 2. Modular Architecture (Built to Grow)
+## 5. Phased Execution Gate
 
-Per Section 8 of the brief, the codebase separates the **Shared Design System & Scene Engine** from **Self-Contained Modules**:
-
-```
-src/
-├── shared/
-│   ├── styles/           # tokens.css (all 7 element palettes, paper/night observatory), almanac.css
-│   ├── motion/           # Shared easing curves, durations, clip-path reveal hooks, Lenis provider
-│   ├── components/       # PillNav, AstroDial, StampSeal, EngravedPlate, RuledCell, MetricReadout
-│   └── scene/            # Reusable SkyWindowCanvas (WebGL GLSL + 2D Canvas reduced-motion fallback)
-└── modules/
-    ├── almanac/          # Module 1: Real-time Weather-to-Teyvat Almanac (Current Vertical Slice)
-    │   ├── engine/       # Deterministic weatherMapper.ts (all 7 elements + reactions + moon phase)
-    │   ├── data/         # Verified loreNotes.ts (element/region lore + citations)
-    │   ├── services/     # openMeteo.ts (12m localStorage cache, debounced search, geolocation)
-    │   ├── components/   # CitySearchDrawer, FontaineEngraving, TelemetryGrid, VisionPlate
-    │   └── views/        # AlmanacView, StyleTileView, CreditsView
-    ├── atlas/            # Future Module 2 placeholder: Illustrated Paper Atlas of Teyvat
-    ├── hilichurl/        # Future Module 3 placeholder: Hilichurl Translator
-    └── recap/            # Future Module 4 placeholder: Player Showcase Recap
-```
-
----
-
-## 3. Curated Moodboard (16 References)
-
-1. **User Reference 1 (Insider Agency Editorial Grid)** — Thin hairline-ruled grid dividing telemetry cells, wide display type used solid and outlined as section dividers, fine grain over subtle atmospheric blooms, `↗` links, black label bars, and four-point star `✦`.
-2. **User Reference 2 (Bloom Coffee Journal)** — Warm cream dotted paper stock, cross-hatched mountain engraving, stacked folder tabs, circular ink stamps, monospace metadata, handwritten marginalia, and one disciplined hot accent.
-3. **User Reference 3 (Studio Regine)** — Pixel-leaning display numerals/accents, generous negative space, ONE living central hero subject (our shader Sky Window), restrained frosted-glass lens overlays, and a compact pill navigation bar.
-4. **Uploaded Reference A ("SPACE" Risograph Orbital Poster)** — Speckled newsprint stock, concentric orbital/azimuth arcs (`2ND`, `3RD`, `4TH`), crisp diagonal drafting hairlines, and bold vermilion-and-ink structural rules.
-5. **Uploaded Reference B (Retro-Print Dithered OS Window)** — High-contrast 1.5px ink frames, 1-bit stipple/engraved monochrome illustrations, crisp hard offset ink shadows (never blurry SaaS shadows), and dense micro-telemetry metadata.
-6. **Uploaded Reference C (Dark Technical Telemetry Panel)** — Warm bone/parchment outer framing wrapping deep obsidian instrument bays for true Night Mode, concentric multi-ring radial dials, and bold tabular numeric telemetry columns.
-7. **Igloo Inc (`igloo.inc`)** — Tactile atmospheric shader craft where particle density, depth fog, and light scattering respond organically to camera/pointer motion.
-8. **Lusion (`lusion.co`)** — Physical inertia, crisp custom shaders, and restrained post-processing that keeps typography legible over rich WebGL canvases.
-9. **Offbrand Studio (`offbrand.studio`)** — Confident asymmetric editorial hierarchy and crisp clip-path panel reveals with zero generic fade-ins.
-10. **Synchronized Studio (`synchronized.studio`)** — Split-text typographic choreography and disciplined micro-motion curves reused everywhere.
-11. **Josh Puckett (`joshpuckett.me`)** — Ultra-clean tactile micro-interactions on pill selectors, toggles, and focus states.
-12. **Joel Califa (`joelcalifa.com`)** — Honest editorial craft, readable long-form cadence, and subtle paper-and-ink warmth.
-13. **Jhey Tompkins (`jhey.dev`)** — Clever CSS/3D mechanics for tactile interactive controls like our 3D Cylinder Carousel and Genie Fold geometry.
-14. **Lucas Bebber / Codrops Rain & Water Effect** — Layered window-pane raindrop refraction glints and angled rain streaks that feel atmospheric rather than noisy.
-15. **19th-Century Astronomical Almanacs (Flammarion & *Nautical Almanac*)** — Solar elevation tables, lunar phase diagrams, barometric stamps, and cross-hatched architectural/landscape plates.
-16. **Fontaine Architectural Concept Language (In-Game Palais Mermonia & Aqueducts)** — Stepped stone aqueducts, fluted glass-and-brass conservatory domes, and calm reflecting basins rendered as original line engravings.
-
----
-
-## 4. Typography System (3 Roles)
-
-- **Display Role**: `Syne` (700/800) for wide architectural Element & Nation titles + `Silkscreen` for crisp pixel-instrument temperature numerals and telemetry badges (echoing Studio Regine & retro instrument panels).
-- **Data / Telemetry Role**: `Space Mono` (400/700) for coordinates, wind azimuth, pressure, sunrise/sunset stamps, WMO codes, and Open-Meteo attribution.
-- **Editorial Lore Role**: `Newsreader` (optical-size serif, 400/500 italic) for readable Lore Notes and plain-language sky descriptions + `Caveat` used sparingly for handwritten almanac margin notes.
-
----
-
-## 5. Motion & Effects Plan (1 Consistent Language · 6 Signature Effects)
-
-**Shared Motion Tokens**:
-- `--ease-editorial: cubic-bezier(0.22, 1, 0.36, 1)` (panels, clip-path reveals, text splits)
-- `--ease-instrument: cubic-bezier(0.16, 1, 0.3, 1)` (dials, tabs, pill selectors)
-- `--dur-fast: 180ms` · `--dur-med: 460ms` · `--dur-slow: 820ms`
-- All motion gracefully degrades under `prefers-reduced-motion: reduce` (instant opacity fades, static 2D atmospheric canvas).
-
-| # | Signature Effect | Exclusive Job | Milestone |
-|---|---|---|---|
-| 1 | **Clip-Path Reveal** | Default reveal for text, telemetry cells, lore cards, and drawers | **Milestone 3 (Vertical Slice)** |
-| 2 | **Cylinder Carousel** | 7-day *Week of Omens* rotating forecast cylinder (drag/wheel/keyboard) | Milestone 4 |
-| 3 | **3D Flythrough** | Camera depth push through the sky when switching elements/regions | Milestone 4 |
-| 4 | **Genie Fold** | *Vision of the Day* shareable card folding out of / back into the Element Glyph | Milestone 4 |
-| 5 | **Hyperspace "Fast Travel" Tunnel** | City-to-city teleportation warp ONLY when changing location | Milestone 4 |
-| 6 | **Particle Disintegration** | Dissolving old atmospheric scene into drifting elemental motes that reform as the new element | Milestone 4 |
-
----
-
-## 6. Phased Milestones
-
-- **Milestone 1**: Research, Open-Meteo verification, Moodboard, `PLAN.md`, `MAPPING.md` — *Complete*
-- **Milestone 2**: Shared Design System Tokens + Live Style Tile (`#/style-tile`) — *Current*
-- **Milestone 3 (VERTICAL SLICE — STOP FOR REVIEW)**: Full **Hydro / Fontaine** shader sky window driven by real Open-Meteo data, full Almanac ruled-grid layout, real solar day/night lighting & moon phase, City Search + Geolocation + Favorites, Clip-Path Reveals, Units toggle, 3 visual critique-and-fix passes, and live tests across 3 contrasting real cities.
-- **Milestone 4 (SCALE — After Slice Approval)**: All 7 bespoke Element/Nation scenes & engraved landmarks, full Elemental Reactions overlays, 7-day *Week of Omens* Cylinder Carousel, client-side PNG *Vision of the Day* Genie Card, Preview Mode, Fast-Travel Tunnel, Particle Disintegration, and optional WebAudio ambience.
+1. **Rename to "Teyvat Weather"** across entire repo + Web Manifest + Open Graph meta.
+2. **Module A — Wayfinder**: 180 GeoNames cities, `scripts/build-snapshot.mjs`, GitHub Actions cron + keepalive, Cloudflare Plan B doc, Wayfinder UI, Hyperspace Fast-Travel Tunnel transition, live real-data verification, failure-fallback test, desktop & mobile screenshots, updated README + Setup Checklist. → **STOP FOR USER REVIEW.**
+3. **Module B — Skyguessr (Daily + Endless)**: After approval of Module A.

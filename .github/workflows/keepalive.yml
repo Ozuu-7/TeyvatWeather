@@ -1,0 +1,26 @@
+name: Keep Scheduled Workflows Alive
+
+on:
+  schedule:
+    # Runs on the 1st of every month to prevent GitHub's 60-day inactivity rule from disabling cron workflows
+    - cron: '0 4 1 * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  keepalive:
+    name: Re-confirm Wayfinder Cron Active
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping GitHub Actions workflow state via REST API
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -fsSL -X PUT \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer ${GH_TOKEN}" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/wayfinder-snapshot.yml/enable" || true
+          echo "Keepalive heartbeat completed at $(date -u +'%Y-%m-%dT%H:%MZ')."

@@ -1,6 +1,6 @@
-# TEYVAT ALMANAC — Verified Lore Sources
+# TEYVAT WEATHER — Verified Lore Sources
 
-Every lore note in *Teyvat Almanac* is written in our own original prose and cross-checked against canonical in-game records. No lore is invented; weather-to-element mappings are explicitly labeled as fan interpretation.
+Every lore note in *Teyvat Weather* is written in our own original prose and cross-checked against canonical in-game records. No lore is invented; weather-to-element mappings are explicitly labeled as fan interpretation.
 
 | Element / Nation | Canon Facts Referenced | Primary In-Game & Verification Sources |
 |---|---|---|

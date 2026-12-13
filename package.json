@@ -1,14 +1,15 @@
 {
-  "name": "teyvat-almanac",
-  "version": "0.1.0",
+  "name": "teyvat-weather",
+  "version": "0.2.0",
   "private": true,
-  "description": "TEYVAT ALMANAC — A real-time weather observatory turning your actual sky into a living Teyvat element, region, and shader scene.",
+  "description": "Teyvat Weather — Real-time local weather mapped to Teyvat's seven elements, nations, and living skies.",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
+    "snapshot": "node scripts/build-snapshot.mjs",
     "audit:visual": "node scripts/visual-audit.mjs"
   },
   "dependencies": {

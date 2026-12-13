@@ -2,8 +2,10 @@ import React, { useEffect } from 'react';
 import Lenis from 'lenis';
 import { useAlmanacStore } from './modules/almanac/state/useAlmanacStore';
 import { AlmanacView } from './modules/almanac/views/AlmanacView';
+import { WayfinderView } from './modules/wayfinder/WayfinderView';
 import { CreditsView } from './modules/almanac/views/CreditsView';
 import { CitySearchModal } from './modules/almanac/components/CitySearchModal';
+import { FastTravelOverlay } from './shared/components/FastTravelOverlay';
 import { TeyvatEmblem } from './shared/components/AlmanacArt';
 
 export const App: React.FC = () => {
@@ -22,8 +24,8 @@ export const App: React.FC = () => {
     void init();
     const onHash = () => {
       const h = window.location.hash.replace(/^#\/?/, '');
-      if (h === 'credits') setRoute('credits');
-      else setRoute('almanac');
+      if (h === 'wayfinder' || h === 'credits') setRoute(h);
+      else setRoute('weather');
     };
     const onKey = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -60,9 +62,11 @@ export const App: React.FC = () => {
   useEffect(() => {
     const activeEl = reading?.dominant ?? 'hydro';
     const activePhase = timeOverride ?? reading?.solar.phase ?? 'day';
-    document.documentElement.setAttribute('data-element', activeEl);
+    if (route !== 'wayfinder') {
+      document.documentElement.setAttribute('data-element', activeEl);
+    }
     document.documentElement.setAttribute('data-time-phase', activePhase);
-  }, [reading, timeOverride]);
+  }, [reading, timeOverride, route]);
 
   return (
     <div className="almanac-shell">
@@ -70,23 +74,30 @@ export const App: React.FC = () => {
 
       <header className="almanac-topbar">
         <div className="almanac-topbar__inner">
-          <button type="button" className="brand-mark" onClick={() => setRoute('almanac')}>
+          <button type="button" className="brand-mark" onClick={() => setRoute('weather')}>
             <span className="brand-mark__star">
               <TeyvatEmblem size={32} />
             </span>
             <span>
-              <span className="brand-mark__title">Teyvat Almanac</span>
-              <span className="brand-mark__sub">Field Observatory · Live Sky</span>
+              <span className="brand-mark__title">Teyvat Weather</span>
+              <span className="brand-mark__sub">Live Sky Observatory</span>
             </span>
           </button>
 
           <nav className="pill-nav" aria-label="Primary navigation">
             <button
               type="button"
-              className={`pill-nav__btn ${route === 'almanac' ? 'pill-nav__btn--active' : ''}`}
-              onClick={() => setRoute('almanac')}
+              className={`pill-nav__btn ${route === 'weather' ? 'pill-nav__btn--active' : ''}`}
+              onClick={() => setRoute('weather')}
             >
-              Almanac
+              Weather
+            </button>
+            <button
+              type="button"
+              className={`pill-nav__btn ${route === 'wayfinder' ? 'pill-nav__btn--active' : ''}`}
+              onClick={() => setRoute('wayfinder')}
+            >
+              Wayfinder
             </button>
             <button
               type="button"
@@ -119,24 +130,30 @@ export const App: React.FC = () => {
       </header>
 
       <main className="almanac-main">
-        {route === 'almanac' && <AlmanacView />}
+        {route === 'weather' && <AlmanacView />}
+        {route === 'wayfinder' && <WayfinderView />}
         {route === 'credits' && <CreditsView />}
 
         <footer className="almanac-footer">
           <div>
-            <strong>TEYVAT ALMANAC</strong> — Unofficial, non-commercial fan project. Genshin Impact © HoYoverse.
+            <strong>TEYVAT WEATHER</strong> — Unofficial, non-commercial fan project. Genshin Impact © HoYoverse.
             Weather-to-element mapping is a fan-made interpretation, not official lore.
           </div>
           <div>
             <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">
               Weather data by Open-Meteo.com
             </a>{' '}
-            (CC BY 4.0) · Forecasts are not guarantees or emergency safety alerts.
+            (CC BY 4.0) · City index via{' '}
+            <a href="https://www.geonames.org/" target="_blank" rel="noreferrer">
+              GeoNames.org
+            </a>{' '}
+            (CC BY 4.0) · Forecasts are not emergency safety alerts.
           </div>
         </footer>
       </main>
 
       <CitySearchModal />
+      <FastTravelOverlay />
     </div>
   );
 };

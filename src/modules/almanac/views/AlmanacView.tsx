@@ -121,7 +121,7 @@ export const AlmanacView: React.FC = () => {
           className="label-bar"
           style={{ background: 'var(--accent)', color: 'var(--accent-ink)' }}
         >
-          <span>ALMANAC NOTICE · {errorBanner}</span>
+          <span>WEATHER NOTICE · {errorBanner}</span>
           <button
             type="button"
             onClick={() => selectLocation(location, true)}
@@ -414,7 +414,7 @@ export const AlmanacView: React.FC = () => {
           <FourPointStar size={14} />
           <span className="band-divider__solid">{elemMeta.nation}</span>
           <FourPointStar size={14} />
-          <span className="band-divider__outline">ALMANAC TELEMETRY</span>
+          <span className="band-divider__outline">WEATHER TELEMETRY</span>
           <FourPointStar size={14} />
           <span className="band-divider__solid">{elemMeta.name}</span>
           <FourPointStar size={14} />
@@ -505,7 +505,7 @@ export const AlmanacView: React.FC = () => {
       </section>
 
       {/* ── Folder-Tab Almanac Section (Bloom Reference 2) ── */}
-      <nav className="folder-tabs" aria-label="Almanac folio tabs">
+      <nav className="folder-tabs" aria-label="Weather folio tabs">
         <button
           type="button"
           className={`folder-tab ${activeTab === 'scoring' ? 'folder-tab--active' : ''}`}

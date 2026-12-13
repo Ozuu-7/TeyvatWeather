@@ -1,8 +1,8 @@
-# TEYVAT ALMANAC — Progress Ledger
+# TEYVAT WEATHER — Progress Ledger
 
-| Milestone | Status | Notes |
+| Phase | Status | Notes |
 |---|---|---|
-| **M1 — Research, Moodboard, Stack & Mapping Rules** | **DONE** | Verified Open-Meteo Forecast & Geocoding APIs (CC BY 4.0), authored 16-ref moodboard (`PLAN.md`), complete 7-element + reactions scoring spec (`MAPPING.md`), verified lore (`SOURCES.md`), and `CREDITS.md`. |
-| **M2 — Shared Design System & Live Style Tile** | **IN PROGRESS** | Building `tokens.css`, `almanac.css`, AstroDial, StampSeal, Engraved Fontaine Plate, and `#/style-tile`. |
-| **M3 — Vertical Slice (Hydro / Fontaine + Open-Meteo)** | **PENDING** | Living WebGL shader Sky Window, real day/night solar & moon phase lighting, full Almanac ruled grid, City Search + Geolocation + Favorites, Clip-Path Reveal, 3 visual critique passes, and 3-city live weather test. **STOP FOR USER REVIEW AFTER M3.** |
-| **M4 — Scale to All 7 Elements & Remaining 5 Signature Effects** | **QUEUED** | Waiting on Vertical Slice approval before scaling. |
+| **Core Observatory (All 7 Nations + Local WebP Art + Live WebGL Shader)** | **DONE** | Live Open-Meteo forecast & geocoding, deterministic 7-element + reaction engine, day/twilight/night solar grading, Astro-Wind Compass, clean 2-tab layout, Genshin Primogem-Astrolabe favicon & emblem. |
+| **Extension Step 1 — Plan, API Budget & Project Rename (`Teyvat Weather`)** | **IN PROGRESS** | Audited all occurrences of `Teyvat Almanac`, verified Open-Meteo 2026 call weights & GitHub Actions 60-day rule, renaming all UI/meta/docs/manifest/storage keys. |
+| **Extension Step 2 — Module A: WAYFINDER** | **IN PROGRESS** | 180 GeoNames cities, bulk `snapshot.json` job + cron + keepalive, Cloudflare Plan B doc, Wayfinder UI with live counts + Shuffle + closest-match fallback + Hyperspace Fast-Travel tunnel. **STOP FOR REVIEW AFTER STEP 2.** |
+| **Extension Step 3 — Module B: SKYGUESSR (Daily + Endless)** | **QUEUED** | Waiting on Wayfinder review before implementing 365-day historical puzzle generator, 7-guess hint ladder, Endless mode, and shareable glyph grid. |

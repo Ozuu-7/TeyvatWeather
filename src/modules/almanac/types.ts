@@ -11,7 +11,7 @@ export type TimePhase = 'day' | 'twilight' | 'night';
 
 export type UnitSystem = 'metric' | 'imperial';
 
-export type RouteName = 'almanac' | 'credits';
+export type RouteName = 'weather' | 'wayfinder' | 'credits';
 
 export interface GeoLocation {
   id: string;

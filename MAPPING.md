@@ -1,6 +1,6 @@
-# TEYVAT ALMANAC — Weather-to-Teyvat Deterministic Mapping Engine
+# TEYVAT WEATHER — Weather-to-Teyvat Deterministic Mapping Engine
 
-> **Disclaimer**: This mapping between real meteorological conditions and the Seven Elements / Nations of Teyvat is an **original, fan-made creative interpretation** for *Teyvat Almanac*. It is **not** official HoYoverse canon, and live forecasts are **not** official weather safety warnings.
+> **Disclaimer**: This mapping between real meteorological conditions and the Seven Elements / Nations of Teyvat is an **original, fan-made creative interpretation** for *Teyvat Weather*. It is **not** official HoYoverse canon, and live forecasts are **not** official weather safety warnings.
 
 ---
 
